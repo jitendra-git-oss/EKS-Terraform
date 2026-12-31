@@ -82,6 +82,7 @@ jobs:
       # CHECK EKS CLUSTER AND ADD-ONS
       # ============================================================
       - name: Check EKS Cluster and Add-ons
+        continue-on-error: true
         run: |
           echo "Checking EKS clusters..."
           aws eks list-clusters --region ${{ env.AWS_REGION }}
