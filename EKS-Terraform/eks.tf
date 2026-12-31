@@ -361,7 +361,7 @@ data "aws_ami" "amazon_linux_2023" {
 
 resource "aws_instance" "eks" {
   ami                    = data.aws_ami.amazon_linux_2023.id
-  instance_type          = "t3.micro"
+  instance_type          = "t3.medium"
   subnet_id              = aws_subnet.public1.id
   vpc_security_group_ids = [aws_security_group.bastion_sg.id]
 
