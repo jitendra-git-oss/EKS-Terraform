@@ -48,7 +48,7 @@ variable "cluster_version" {
 
 variable "github_actions_role_arn" {
   type        = string
-  default     = "arn:aws:iam::539827877082:role/GitHubActionsRole-K8"
+  default     = "arn:aws:iam::654654582602:role/GitHubActions-EKS-Role
   description = "IAM role ARN assumed by GitHub Actions for cluster administration"
 }
 
