@@ -274,6 +274,11 @@ resource "aws_eks_cluster" "eks" {
 # EKS ACCESS ENTRIES (RBAC)
 ############################
 
+import {
+  to = aws_eks_access_entry.github_actions
+  id = "Jitendra:arn:aws:iam::654654582602:role/GitHubActions-EKS-Role"
+}
+
 resource "aws_eks_access_entry" "github_actions" {
   cluster_name  = aws_eks_cluster.eks.name
   principal_arn = var.github_actions_role_arn
@@ -319,7 +324,7 @@ resource "aws_eks_node_group" "node_group" {
     aws_subnet.private2.id
   ]
 
-  instance_types = ["t3.micro"]
+  instance_types = ["t3.medium"]
 
   scaling_config {
     desired_size = 2
