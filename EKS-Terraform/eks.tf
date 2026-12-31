@@ -2,7 +2,7 @@ terraform {
   required_version = ">= 1.5.0"
 
 backend "s3" {
-  bucket  = "jitendra-eks-tfstate-539827877082"
+  bucket  = bucket = "jitendra-eks-tfstate-654654582602-us-east-1-an"
   key     = "eks/terraform.tfstate"
   region  = "us-east-1"
   encrypt = true
@@ -48,7 +48,7 @@ variable "cluster_version" {
 
 variable "github_actions_role_arn" {
   type        = string
-  default     = "arn:aws:iam::654654582602:role/GitHubActions-EKS-Role
+  default     = "arn:aws:iam::654654582602:role/GitHubActions-EKS-Role"
   description = "IAM role ARN assumed by GitHub Actions for cluster administration"
 }
 
