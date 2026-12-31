@@ -2,7 +2,7 @@ terraform {
   required_version = ">= 1.5.0"
 
 backend "s3" {
-  bucket  = bucket = "jitendra-eks-tfstate-654654582602-us-east-1-an"
+  bucket = "jitendra-eks-tfstate-654654582602-us-east-1-an"
   key     = "eks/terraform.tfstate"
   region  = "us-east-1"
   encrypt = true
