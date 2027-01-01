@@ -274,6 +274,10 @@ resource "aws_eks_cluster" "eks" {
 # EKS ACCESS ENTRIES (RBAC)
 ############################
 
+import {
+  to = aws_eks_access_entry.github_actions
+  id = "Jitendra:arn:aws:iam::439155107487:role/GitHubActions-EKS-Role"
+}
 
 resource "aws_eks_access_entry" "github_actions" {
   cluster_name  = aws_eks_cluster.eks.name
