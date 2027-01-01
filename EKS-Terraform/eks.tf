@@ -48,7 +48,7 @@ variable "cluster_version" {
 
 variable "github_actions_role_arn" {
   type        = string
-  default     = "arn:aws:iam::654654582602:role/GitHubActions-EKS-Role"
+  default     = "arn:aws:iam::439155107487:role/GitHubActions-EKS-Role"
   description = "IAM role ARN assumed by GitHub Actions for cluster administration"
 }
 
@@ -274,10 +274,6 @@ resource "aws_eks_cluster" "eks" {
 # EKS ACCESS ENTRIES (RBAC)
 ############################
 
-import {
-  to = aws_eks_access_entry.github_actions
-  id = "Jitendra:arn:aws:iam::654654582602:role/GitHubActions-EKS-Role"
-}
 
 resource "aws_eks_access_entry" "github_actions" {
   cluster_name  = aws_eks_cluster.eks.name
